@@ -4,31 +4,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Private WACZ Player</title>
 
-  <script src="https://cdn.jsdelivr.net/npm/replaywebpage@2.5.8/ui.js"></script>
+  <title>ArchiveVault</title>
+
+  <script src="./ui.js"></script>
 
   <style>
-    * { box-sizing: border-box; }
-
     html, body {
       margin: 0;
       width: 100%;
       height: 100%;
-      font-family: Arial, sans-serif;
-      background: #f4f6fa;
-    }
-
-    header {
-      height: 55px;
-      padding: 16px;
-      background: #172033;
-      color: white;
-      font-weight: bold;
-    }
-
-    main {
-      height: calc(100% - 55px);
+      overflow: hidden;
     }
 
     replay-web-page {
@@ -36,48 +22,26 @@
       width: 100%;
       height: 100%;
     }
-
-    #error {
-      padding: 20px;
-      color: #b42318;
-    }
   </style>
 </head>
 
 <body>
 
-<header>ArchiveVault | Private WACZ Player</header>
-
-<main>
-  <div id="error"></div>
   <replay-web-page
-    id="viewer"
     replayBase="./replay/"
-    embed="default"
-    style="width:100%;height:100%">
+    embed="default">
   </replay-web-page>
-</main>
 
-<script>
-  const params = new URLSearchParams(location.search);
-  const fileId = params.get("id");
-  const pageUrl = params.get("url");
+  <script>
+    const params = new URLSearchParams(location.search);
+    const id = params.get("id");
 
-  const viewer = document.getElementById("viewer");
-  const error = document.getElementById("error");
+    const viewer = document.querySelector("replay-web-page");
 
-  if (!fileId || !/^[a-zA-Z0-9_-]+$/.test(fileId)) {
-    viewer.style.display = "none";
-    error.textContent =
-      "Missing or invalid Google Drive archive ID. Add ?id=YOUR_FILE_ID";
-  } else {
-    viewer.setAttribute("source", "googledrive://" + fileId);
-
-    if (pageUrl) {
-      viewer.setAttribute("url", pageUrl);
+    if (id && /^[a-zA-Z0-9_-]+$/.test(id)) {
+      viewer.setAttribute("source", "googledrive://" + id);
     }
-  }
-</script>
+  </script>
 
 </body>
 </html>
