@@ -4,7 +4,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <title>ArchiveVault</title>
 
   <script src="./ui.js"></script>
@@ -16,7 +15,6 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      font-family: Arial, sans-serif;
     }
 
     replay-web-page {
@@ -32,8 +30,7 @@
   <replay-web-page
     id="viewer"
     replayBase="./"
-    embed="default"
-    style="width:100%;height:100%">
+    embed="default">
   </replay-web-page>
 
   <script>
@@ -41,10 +38,19 @@
 
     const viewer = document.getElementById("viewer");
 
-    viewer.setAttribute(
-      "source",
-      "googledrive://" + FILE_ID
-    );
+    function loadArchive() {
+      viewer.setAttribute(
+        "source",
+        "googledrive://" + FILE_ID
+      );
+    }
+
+    if (customElements.get("replay-web-page")) {
+      loadArchive();
+    } else {
+      customElements.whenDefined("replay-web-page")
+        .then(loadArchive);
+    }
   </script>
 
 </body>
