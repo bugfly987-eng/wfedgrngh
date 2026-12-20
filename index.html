@@ -4,15 +4,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172033">
+
   <title>ArchiveVault</title>
+
   <script src="./ui.js"></script>
+
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     html, body {
       margin: 0;
+      padding: 0;
       width: 100%;
       height: 100%;
       overflow: hidden;
+      background: #172033;
     }
+
     replay-web-page {
       display: block;
       width: 100%;
@@ -20,22 +31,14 @@
     }
   </style>
 </head>
+
 <body>
 
   <replay-web-page
-    id="viewer"
     replayBase="./"
+    source="https://drive.google.com/uc?export=download&amp;id=1sK4ibiNQgB5LrY20XSDgAcvF7OZYOMxN"
     embed="default">
   </replay-web-page>
-
-  <script>
-    const viewer = document.getElementById("viewer");
-
-    viewer.setAttribute(
-      "source",
-      "https://drive.google.com/uc?export=download&id=1sK4ibiNQgB5LrY20XSDgAcvF7OZYOMxN"
-    );
-  </script>
 
 </body>
 </html>
