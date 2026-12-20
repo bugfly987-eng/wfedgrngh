@@ -12,9 +12,11 @@
   <style>
     html, body {
       margin: 0;
+      padding: 0;
       width: 100%;
       height: 100%;
       overflow: hidden;
+      font-family: Arial, sans-serif;
     }
 
     replay-web-page {
@@ -27,22 +29,22 @@
 
 <body>
 
-<replay-web-page
-  replayBase="./"
-  source="1sK4ibiNQgB5LrY20XSDgAcvF7OZYOMxN"
-  embed="default"
-  style="display:block;width:100%;height:100%">
-</replay-web-page>
+  <replay-web-page
+    id="viewer"
+    replayBase="./"
+    embed="default"
+    style="width:100%;height:100%">
+  </replay-web-page>
 
   <script>
-    const params = new URLSearchParams(location.search);
-    const id = params.get("id");
+    const FILE_ID = "1sK4ibiNQgB5LrY20XSDgAcvF7OZYOMxN";
 
-    const viewer = document.querySelector("replay-web-page");
+    const viewer = document.getElementById("viewer");
 
-    if (id && /^[a-zA-Z0-9_-]+$/.test(id)) {
-      viewer.setAttribute("source", "googledrive://" + id);
-    }
+    viewer.setAttribute(
+      "source",
+      "googledrive://" + FILE_ID
+    );
   </script>
 
 </body>
