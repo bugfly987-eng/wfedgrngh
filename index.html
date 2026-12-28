@@ -7,7 +7,7 @@
 
   <title>ArchiveVault</title>
 
-  <script src="./replay/ui.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/replaywebpage@2/ui.js"></script>
 
   <style>
     * {
@@ -21,17 +21,6 @@
       height: 100%;
       overflow: hidden;
       background: #172033;
-      color: #ffffff;
-      font-family: system-ui, sans-serif;
-    }
-
-    #picker {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: 100%;
-      gap: 12px;
     }
 
     replay-web-page {
@@ -44,29 +33,10 @@
 
 <body>
 
-  <div id="picker">
-    <label for="archive-file">Select a .wacz or .warc archive:</label>
-    <input id="archive-file" type="file" accept=".wacz,.warc,.warc.gz">
-  </div>
-
-  <script>
-    const input = document.getElementById('archive-file');
-    const picker = document.getElementById('picker');
-
-    input.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-
-      const blobUrl = URL.createObjectURL(file);
-      picker.remove();
-
-      const viewer = document.createElement('replay-web-page');
-      viewer.setAttribute('replayBase', './replay/');
-      viewer.setAttribute('source', blobUrl);
-      viewer.setAttribute('embed', 'default');
-      document.body.appendChild(viewer);
-    });
-  </script>
+  <replay-web-page
+    source="./your-archive.wacz"
+    embed="default">
+  </replay-web-page>
 
 </body>
 </html>
