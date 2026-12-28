@@ -21,6 +21,91 @@
       height: 100%;
       overflow: hidden;
       background: #172033;
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #0f172a;
+      border-bottom: 1px solid #26334d;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      font-weight: 600;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    #loader-form {
+      display: flex;
+      flex: 1;
+      gap: 8px;
+    }
+
+    #url-input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 12px;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 14px;
+      outline: none;
+    }
+
+    #url-input:focus {
+      border-color: #60a5fa;
+    }
+
+    button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      background: #3b82f6;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    button:hover {
+      background: #2563eb;
+    }
+
+    #viewer-container {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      position: relative;
+    }
+
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding: 24px;
+      text-align: center;
+      color: #94a3b8;
+      gap: 8px;
+    }
+
+    .error {
+      color: #f87171;
+      font-size: 14px;
     }
 
     replay-web-page {
@@ -33,10 +118,66 @@
 
 <body>
 
-  <replay-web-page
-    source="./your-archive.wacz"
-    embed="default">
-  </replay-web-page>
+  <header>
+    <span class="brand">ArchiveVault</span>
+    <form id="loader-form">
+      <input
+        id="url-input"
+        type="url"
+        placeholder="Paste a Dropbox share link to a .wacz or .warc file..."
+        required
+      >
+      <button type="submit">Load</button>
+    </form>
+  </header>
+
+  <main id="viewer-container">
+    <div class="empty-state">
+      <div>Paste a Dropbox <code>.wacz</code> link above and click <strong>Load</strong>.</div>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('loader-form');
+    const input = document.getElementById('url-input');
+    const container = document.getElementById('viewer-container');
+
+    function normalizeDropboxUrl(rawUrl) {
+      const url = new URL(rawUrl.trim());
+
+      if (url.hostname === 'www.dropbox.com' || url.hostname === 'dropbox.com') {
+        url.hostname = 'dl.dropboxusercontent.com';
+      }
+
+      if (url.hostname === 'dl.dropboxusercontent.com') {
+        url.searchParams.set('dl', '1');
+      }
+
+      return url.toString();
+    }
+
+    function loadArchive(rawUrl) {
+      let sourceUrl;
+      try {
+        sourceUrl = normalizeDropboxUrl(rawUrl);
+      } catch {
+        container.innerHTML = '<div class="empty-state"><div class="error">Please enter a valid URL.</div></div>';
+        return;
+      }
+
+      container.innerHTML = '';
+
+      const viewer = document.createElement('replay-web-page');
+      viewer.setAttribute('source', sourceUrl);
+      viewer.setAttribute('embed', 'default');
+      container.appendChild(viewer);
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      loadArchive(input.value);
+    });
+  </script>
 
 </body>
 </html>
